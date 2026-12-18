@@ -6,11 +6,11 @@
 
     <groupId>cl.adopcion</groupId>
     <artifactId>adopcion-mascotas</artifactId>
-    <version>1.0.0</version>
+    <version>1.0</version>
 
     <properties>
-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>17</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <javafx.version>21.0.5</javafx.version>
     </properties>
 
@@ -25,6 +25,7 @@
             <artifactId>javafx-fxml</artifactId>
             <version>${javafx.version}</version>
         </dependency>
+        <!-- Controlador JDBC Oracle (IE 3.1.1) -->
         <dependency>
             <groupId>com.oracle.database.jdbc</groupId>
             <artifactId>ojdbc11</artifactId>
