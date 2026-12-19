@@ -1,4 +1,4 @@
-DROP TABLE solicitud:
+DROP TABLE solicitud;
 DROP TABLE mascota;
 DROP TABLE postulante;
 
