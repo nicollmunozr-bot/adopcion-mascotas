@@ -74,9 +74,8 @@ public class SolicitudAdopcion {
         this.fechaAprobacion = fechaAprobacion;
     }
 
-    // Regla de negocio: calcula la fecha del primer seguimiento (polimorfismo)
     public LocalDate getFechaSeguimiento() {
-        if (fechaAprobacion == null) {
+        if (!estaAprobada() || fechaAprobacion == null) {
             return null;
         }
         return fechaAprobacion.plusDays(mascota.diasParaSeguimiento());
