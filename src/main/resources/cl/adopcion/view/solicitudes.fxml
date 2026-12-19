@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.adopcion.controller.SolicitudController"
+            prefWidth="1000.0" prefHeight="600.0">
+
+    <top>
+        <HBox spacing="20.0" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="10.0" right="15.0" bottom="10.0" left="15.0"/>
+            </padding>
+            <Label text="Adopción de mascotas" style="-fx-font-size: 20; -fx-font-weight: bold;"/>
+            <Label text="Buscar:"/>
+            <TextField fx:id="txtBuscar" promptText="Mascota o postulante" prefWidth="250.0"/>
+        </HBox>
+    </top>
+
+    <left>
+        <TableView fx:id="tablaSolicitudes" prefWidth="560.0">
+            <columns>
+                <TableColumn fx:id="colPostulante" text="Postulante" prefWidth="150.0"/>
+                <TableColumn fx:id="colMascota" text="Mascota" prefWidth="130.0"/>
+                <TableColumn fx:id="colEstado" text="Estado" prefWidth="100.0"/>
+                <TableColumn fx:id="colSeguimiento" text="Fecha seguimiento" prefWidth="160.0"/>
+            </columns>
+        </TableView>
+    </left>
+
+    <center>
+        <VBox spacing="15.0">
+            <padding>
+                <Insets top="15.0" right="15.0" bottom="15.0" left="15.0"/>
+            </padding>
+            <GridPane hgap="10.0" vgap="12.0">
+                <Label text="Postulante:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cmbPostulante" prefWidth="220.0" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Mascota:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cmbMascota" prefWidth="220.0" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Fecha solicitud:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <DatePicker fx:id="dpFechaSolicitud" prefWidth="220.0" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="Estado:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cmbEstado" prefWidth="220.0" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                <Label text="Fecha aprobación:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <DatePicker fx:id="dpFechaAprobacion" prefWidth="220.0" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <HBox spacing="10.0">
+                <Button fx:id="btnNuevo" text="Nuevo" onAction="#onNuevo"/>
+                <Button fx:id="btnGuardar" text="Guardar" onAction="#onGuardar"/>
+                <Button fx:id="btnCancelar" text="Cancelar" onAction="#onCancelar"/>
+                <Button fx:id="btnEliminar" text="Eliminar" onAction="#onEliminar"/>
+            </HBox>
+
+            <Label fx:id="lblMensaje" wrapText="true" prefWidth="380.0"/>
+        </VBox>
+    </center>
+</BorderPane>
