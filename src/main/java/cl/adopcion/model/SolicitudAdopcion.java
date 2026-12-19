@@ -102,4 +102,23 @@ public class SolicitudAdopcion {
     public String getNombreMascota() {
         return mascota.getNombre();
     }
+
+    // Regla de negocio: valida el estado y las fechas
+    public void validar() throws SolicitudInvalidaException {
+        if (postulante == null || mascota == null) {
+            throw new SolicitudInvalidaException("Debe seleccionar postulante y mascota.");
+        }
+        if (fechaSolicitud == null) {
+            throw new SolicitudInvalidaException("Debe indicar la fecha de solicitud.");
+        }
+        if (estaAprobada()) {
+            if (fechaAprobacion == null) {
+                throw new SolicitudInvalidaException("Una solicitud aprobada requiere fecha de aprobación.");
+            }
+            if (fechaAprobacion.isBefore(fechaSolicitud)) {
+                throw new SolicitudInvalidaException(
+                        "La fecha de aprobación no puede ser anterior a la fecha de solicitud.");
+            }
+        }
+    }
 }
